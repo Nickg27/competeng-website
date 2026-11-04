@@ -194,15 +194,17 @@ section[id]{scroll-margin-top:84px}.nav ul a:hover{color:var(--ink)}
 .quotes{overflow:hidden;padding-block:clamp(70px,9vw,120px)}
 .qhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
 .qhead h2{font-size:clamp(36px,5vw,64px)}
-.qtrack{display:flex;gap:20px;width:max-content;animation:slide 50s linear infinite}
-.quotes:hover .qtrack{animation-play-state:paused}
-.q{width:340px;flex:none;background:#ffffff06;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.qtrack{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1060px){.qtrack{grid-template-columns:repeat(2,1fr)}}
+.q{min-width:0;background:#ffffff06;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 .q p{font:600 18px/1.45 var(--display);letter-spacing:-.01em}
+.q{transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.q:hover{transform:translateY(-4px);border-color:#ffffff30}
 .q div{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14.5px}
 .q img{width:40px;height:40px;border-radius:50%}
 
 /* shorts */
-.shorts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.shorts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
 .short{position:relative;aspect-ratio:9/16;max-width:100%;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#1f3a5f,#0f1d30) center/cover;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
 .short::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0c1726cc)}
 .short:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px #000}
@@ -211,8 +213,18 @@ section[id]{scroll-margin-top:84px}.nav ul a:hover{color:var(--ink)}
 .short .play::after{content:"";border-left:15px solid #0c1726;border-block:9px solid transparent;margin-left:4px}
 .short iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .more{margin-top:26px;text-align:center}
+.swipe{display:none;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin-top:14px}
+.swipe svg{color:var(--accent)}
 .more a{color:var(--muted);text-decoration:none;font-weight:500}.more a:hover{color:var(--ink)}
-@media(max-width:820px){.shorts{grid-template-columns:repeat(2,1fr);gap:12px}}
+/* phones: both rows become swipeable, snapping card to card, with the next card peeking in */
+@media(max-width:700px){
+  .qtrack,.shorts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin-inline:calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding-inline:max(20px,env(safe-area-inset-left,0px));scroll-padding-inline:max(20px,env(safe-area-inset-left,0px));padding-bottom:6px}
+  .qtrack::-webkit-scrollbar,.shorts::-webkit-scrollbar{display:none}
+  .q{flex:0 0 82%;scroll-snap-align:start}
+  .short{flex:0 0 58%;scroll-snap-align:start}
+  .swipe{display:flex}
+}
 
 /* faq */
 .faq{padding-top:clamp(40px,6vw,90px)}
@@ -269,7 +281,7 @@ details.reveal.pre{opacity:0;transform:translateY(16px)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
-  .qtrack,.strip .track{flex-wrap:wrap;width:auto}
+  .strip .track{flex-wrap:wrap;width:auto}
 }
 </style>
 </head>
@@ -437,23 +449,21 @@ details.reveal.pre{opacity:0;transform:translateY(16px)}
   <div class="wrap qhead reveal">
     <div><p class="eyebrow">Real people</p><h2 style="margin-top:16px">What showing up sounds like.</h2></div>
   </div>
-  <div class="qtrack">
-    <article class="q"><p>“Ok I wasn't going to work out. Then I got the notification that Ashling hit her goal. So I went for my walk.”</p><div><img src="renee.jpg" alt="" width="40" height="40" loading="lazy">Renee</div></article>
-    <article class="q"><p>“Honestly the thing that got me back to run club.”</p><div><img src="dane.jpg" alt="" width="40" height="40" loading="lazy">Dane</div></article>
-    <article class="q"><p>“It's keeping me on top of my PT exercises!”</p><div><img src="bonnie.jpg" alt="" width="40" height="40" loading="lazy">Bonnie S.</div></article>
-    <article class="q"><p>“I've never been this consistent. Ever.”</p><div><img src="mike.jpg" alt="" width="40" height="40" loading="lazy">Mike</div></article>
-    <article class="q" aria-hidden="true"><p>“Ok I wasn't going to work out. Then I got the notification that Ashling hit her goal. So I went for my walk.”</p><div><img src="renee.jpg" alt="" width="40" height="40" loading="lazy">Renee</div></article>
-    <article class="q" aria-hidden="true"><p>“Honestly the thing that got me back to run club.”</p><div><img src="dane.jpg" alt="" width="40" height="40" loading="lazy">Dane</div></article>
-    <article class="q" aria-hidden="true"><p>“It's keeping me on top of my PT exercises!”</p><div><img src="bonnie.jpg" alt="" width="40" height="40" loading="lazy">Bonnie S.</div></article>
-    <article class="q" aria-hidden="true"><p>“I've never been this consistent. Ever.”</p><div><img src="mike.jpg" alt="" width="40" height="40" loading="lazy">Mike</div></article>
-  </div>
   <div class="wrap">
+    <div class="qtrack">
+      <article class="q reveal"><p>“Ok I wasn't going to work out. Then I got the notification that Ashling hit her goal. So I went for my walk.”</p><div><img src="renee.jpg" alt="" width="40" height="40" loading="lazy">Renee</div></article>
+      <article class="q reveal"><p>“Honestly the thing that got me back to run club.”</p><div><img src="dane.jpg" alt="" width="40" height="40" loading="lazy">Dane</div></article>
+      <article class="q reveal"><p>“It's keeping me on top of my PT exercises!”</p><div><img src="bonnie.jpg" alt="" width="40" height="40" loading="lazy">Bonnie S.</div></article>
+      <article class="q reveal"><p>“I've never been this consistent. Ever.”</p><div><img src="mike.jpg" alt="" width="40" height="40" loading="lazy">Mike</div></article>
+    </div>
+    <p class="swipe" aria-hidden="true">Swipe <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
     <div class="shorts">
       <a class="short reveal" href="https://www.youtube.com/shorts/USaF9k-y-x0" data-id="USaF9k-y-x0" target="_blank" rel="noopener" aria-label="Watch video" style="background-image:url(https://i.ytimg.com/vi/USaF9k-y-x0/hqdefault.jpg)"><span class="play"></span></a>
       <a class="short reveal" href="https://www.youtube.com/shorts/R7UgxjcISyc" data-id="R7UgxjcISyc" target="_blank" rel="noopener" aria-label="Watch video" style="background-image:url(https://i.ytimg.com/vi/R7UgxjcISyc/hqdefault.jpg)"><span class="play"></span></a>
       <a class="short reveal" href="https://www.youtube.com/shorts/NGqNmMIJfwI" data-id="NGqNmMIJfwI" target="_blank" rel="noopener" aria-label="Watch video" style="background-image:url(https://i.ytimg.com/vi/NGqNmMIJfwI/hqdefault.jpg)"><span class="play"></span></a>
       <a class="short reveal" href="https://www.youtube.com/shorts/rw7009388gA" data-id="rw7009388gA" target="_blank" rel="noopener" aria-label="Watch video" style="background-image:url(https://i.ytimg.com/vi/rw7009388gA/hqdefault.jpg)"><span class="play"></span></a>
     </div>
+    <p class="swipe" aria-hidden="true">Swipe <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
     <p class="more"><a href="https://www.youtube.com/@compete_ng" target="_blank" rel="noopener">More on YouTube <span aria-hidden="true">↗</span></a></p>
   </div>
 </section>
@@ -546,7 +556,7 @@ details.reveal.pre{opacity:0;transform:translateY(16px)}
     var vh = window.innerHeight;
     var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
     // stagger siblings that sit side by side
-    ['.split','.shorts','.faq .wrap > div:last-child','.origin .wrap > div:last-child'].forEach(function(sel){
+    ['.split','.shorts','.qtrack','.faq .wrap > div:last-child','.origin .wrap > div:last-child'].forEach(function(sel){
       var box = document.querySelector(sel); if(!box) return;
       Array.prototype.slice.call(box.querySelectorAll('.reveal')).forEach(function(el, i){ el.style.setProperty('--d', (i * 0.09) + 's'); });
     });
@@ -554,7 +564,11 @@ details.reveal.pre{opacity:0;transform:translateY(16px)}
     var rio = new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.remove('pre'); rio.unobserve(e.target); } });
     }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
-    els.forEach(function(el){ if(el.getBoundingClientRect().top > vh * 0.92){ el.classList.add('pre'); rio.observe(el); } });
+    var narrow = window.innerWidth <= 700;
+    els.forEach(function(el){
+      if(narrow && el.closest('.qtrack, .shorts')) return; // swipe rows: never hide cards that sit off to the side
+      if(el.getBoundingClientRect().top > vh * 0.92){ el.classList.add('pre'); rio.observe(el); }
+    });
 
     // proof: pop, count, then the plus
     var pr = document.getElementById('proof'), h = document.getElementById('hundred');
